@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ainsol — Maquinados CNC de precisión en Monterrey. Torno y fresa CNC para industria automotriz, aeroespacial y médica. Tolerancias de ±0.01mm." />
+  <meta name="keywords" content="maquinados cnc, torno cnc, fresa cnc, monterrey, industria automotriz, prototipos, ainsol" />
+  <meta property="og:title" content="Ainsol — Maquinados CNC de Precisión" />
+  <meta property="og:description" content="Torno y fresa CNC con tolerancias de ±0.01mm. Monterrey, México." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ainsol.com.mx" />
+  <title>Ainsol — Maquinados CNC de Precisión · Monterrey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --color-bg: #fafaf7;
+      --color-dark: #0a0a0a;
+      --color-accent: #F59E0B;
+      --color-text: #1a1a1a;
+      --color-muted: #666;
+      --color-border: #e5e5e0;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--color-text);
+      background: var(--color-bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+    /* ============ NAVBAR ============ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      color: #fff;
+      transition: background 0.3s ease;
+    }
+    .nav.scrolled {
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      font-size: 14px;
+    }
+    .nav-logo::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--color-accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      font-weight: 500;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--color-accent); }
+
+    /* ============ HERO ============ */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      background-image: url('https://images.unsplash.com/photo-1565608087341-404b25492fee?w=2000&q=80');
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      display: flex;
+      align-items: flex-end;
+      padding: 4rem 0;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(10,10,10,0.9) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 3rem;
+      align-items: end;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: var(--color-accent);
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.05;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 .accent {
+      font-family: var(--font-mono);
+      color: var(--color-accent);
+      font-weight: 500;
+    }
+    .hero p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.8);
+      max-width: 460px;
+      margin-bottom: 2rem;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--color-accent);
+      color: var(--color-dark);
+    }
+    .btn-primary:hover {
+      background: #fbb04a;
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      background: transparent;
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.6);
+    }
+    .hero-specs {
+      border-left: 1px solid rgba(255,255,255,0.15);
+      padding-left: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.05em;
+    }
+    .hero-specs div {
+      margin-bottom: 12px;
+    }
+
+    /* ============ SECTION HEADER ============ */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: var(--color-accent);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .section-counter {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #999;
+      letter-spacing: 0.15em;
+    }
+
+    /* ============ SERVICES ============ */
+    .services {
+      padding: 6rem 0;
+      background: var(--color-bg);
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .service-card {
+      background: #fff;
+      border: 0.5px solid var(--color-border);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+    }
+    .service-img {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+    }
+    .service-body {
+      padding: 1.5rem;
+    }
+    .service-number {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-accent);
+      letter-spacing: 0.15em;
+      margin-bottom: 10px;
+    }
+    .service-body h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .service-body p {
+      font-size: 14px;
+      color: var(--color-muted);
+      line-height: 1.6;
+    }
+
+    /* ============ ABOUT ============ */
+    .about {
+      padding: 6rem 0;
+      background: #fff;
+      border-top: 0.5px solid var(--color-border);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-image {
+      height: 420px;
+      background-image: url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .about-image::after {
+      content: '◢ TALLER · MONTERREY';
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(0,0,0,0.8);
+      color: #fff;
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+    }
+    .about h2 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.25rem;
+    }
+    .about p {
+      font-size: 15px;
+      color: var(--color-muted);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 0.5px solid var(--color-border);
+    }
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 1.75rem;
+      font-weight: 600;
+    }
+    .stat-value .unit {
+      font-size: 13px;
+      color: #999;
+    }
+    .stat-label {
+      font-size: 10px;
+      color: #999;
+      letter-spacing: 0.15em;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* ============ CTA ============ */
+    .cta {
+      padding: 5rem 0;
+      background: var(--color-dark);
+      color: #fff;
+    }
+    .cta-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .cta h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .cta-footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.15em;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 768px) {
+      .nav { padding: 1rem; }
+      .nav-links { display: none; }
+      .container { padding: 0 1rem; }
+      .hero-content { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-specs { border-left: none; border-top: 1px solid rgba(255,255,255,0.15); padding-left: 0; padding-top: 1.5rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .about-image { height: 280px; }
+      .stats { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      .stat-value { font-size: 1.25rem; }
+      .cta-grid { flex-direction: column; align-items: flex-start; }
+      .cta h2 { font-size: 1.5rem; }
+      .section-title { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="nav" id="nav">
+    <div class="nav-logo">AINSOL</div>
+    <div class="nav-links">
+      <a href="#servicios">SERVICIOS</a>
+      <a href="#taller">TALLER</a>
+      <a href="#contacto">CONTACTO</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div>
+          <div class="hero-eyebrow">◢ MAQUINADOS DE PRECISIÓN · MONTERREY</div>
+          <h1>Piezas metálicas<br>con tolerancias<br>de <span class="accent">±0.01mm</span></h1>
+          <p>Torno y fresa CNC para la industria automotriz, aeroespacial y médica. Prototipos y producción en acero, aluminio y materiales especiales.</p>
+          <div class="hero-cta">
+            <a href="mailto:ventas@ainsol.com.mx" class="btn btn-primary">SOLICITAR COTIZACIÓN →</a>
+            <a href="#servicios" class="btn btn-outline">VER SERVICIOS</a>
+          </div>
+        </div>
+        <div class="hero-specs">
+          <div>◢ STATUS: OPERATIVO</div>
+          <div>◢ LEAD TIME: 5-7 DÍAS</div>
+          <div>◢ ISO 9001</div>
+          <div>◢ PRODUCCIÓN 24/7</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="servicios">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">— SERVICIOS</div>
+          <h2 class="section-title">Lo que fabricamos</h2>
+        </div>
+        <div class="section-counter">03 / CAPACIDADES</div>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80');"></div>
+          <div class="service-body">
+            <div class="service-number">01 / TORNO</div>
+            <h3>Torno CNC</h3>
+            <p>Piezas cilíndricas, roscas internas y externas, diámetros hasta 300mm en acero, aluminio y bronce.</p>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=900&q=80');"></div>
+          <div class="service-body">
+            <div class="service-number">02 / FRESA</div>
+            <h3>Fresa CNC</h3>
+            <p>Geometrías complejas 3D, cavidades, ranuras y superficies curvas con fresadoras de 3 y 5 ejes.</p>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1567789884554-0b844b597180?w=900&q=80');"></div>
+          <div class="service-body">
+            <div class="service-number">03 / PROTOTIPO</div>
+            <h3>Prototipado</h3>
+            <p>De plano CAD a pieza terminada en días, no semanas. Ideal para validación y producción corta.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="taller">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image"></div>
+        <div>
+          <div class="section-eyebrow">— NUESTRO TALLER</div>
+          <h2>Tecnología alemana,<br>manos mexicanas.</h2>
+          <p>Contamos con maquinaria CNC de 5 ejes, centros de torneado y software CAM de última generación para garantizar la máxima precisión en cada pieza. Nuestro equipo de ingenieros y técnicos especializados lleva más de 15 años en la industria.</p>
+          <div class="stats">
+            <div>
+              <div class="stat-value">±0.01<span class="unit">mm</span></div>
+              <div class="stat-label">TOLERANCIA</div>
+            </div>
+            <div>
+              <div class="stat-value">500<span class="unit">+</span></div>
+              <div class="stat-label">PIEZAS/MES</div>
+            </div>
+            <div>
+              <div class="stat-value">15<span class="unit">+</span></div>
+              <div class="stat-label">MATERIALES</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="contacto">
+    <div class="container">
+      <div class="cta-grid">
+        <div>
+          <div class="section-eyebrow">◢ ¿TIENES UN PROYECTO?</div>
+          <h2>Envíanos tu plano.<br>Cotizamos en 24 horas.</h2>
+        </div>
+        <a href="mailto:ventas@ainsol.com.mx" class="btn btn-primary">VENTAS@AINSOL.COM.MX →</a>
+      </div>
+      <div class="cta-footer">
+        <span>◢ AINSOL · 2026</span>
+        <span>MONTERREY · MÉXICO</span>
+        <span>ISO 9001 · ITAR COMPLIANT</span>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Navbar cambia color al hacer scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    });
+  </script>
+
+</body>
+</html>
