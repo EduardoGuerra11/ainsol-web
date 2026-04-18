@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Ainsol — Maquinados CNC de precisión en Monterrey. Torno y fresa CNC para industria automotriz, aeroespacial y médica. Tolerancias de ±0.01mm." />
-  <meta name="keywords" content="maquinados cnc, torno cnc, fresa cnc, monterrey, industria automotriz, prototipos, ainsol" />
-  <meta property="og:title" content="Ainsol — Maquinados CNC de Precisión" />
-  <meta property="og:description" content="Torno y fresa CNC con tolerancias de ±0.01mm. Monterrey, México." />
+  <meta name="description" content="Ainsol — Soluciones Industriales en Monterrey. Maquinados, jigs, poka-yoke, refacciones mecánicas, soldadura y estructuras metálicas. ¡Innovando para mejorar!" />
+  <meta property="og:title" content="Ainsol — Soluciones Industriales · Monterrey" />
+  <meta property="og:description" content="Innovando para mejorar. Maquinados, estructuras metálicas y soluciones industriales a medida." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ainsol.com.mx" />
-  <title>Ainsol — Maquinados CNC de Precisión · Monterrey</title>
+  <title>Ainsol — Soluciones Industriales · Monterrey</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -19,6 +18,8 @@
     :root {
       --color-bg: #fafaf7;
       --color-dark: #0a0a0a;
+      --color-brand: #1E2761;
+      --color-brand-light: #2F3C7E;
       --color-accent: #F59E0B;
       --color-text: #1a1a1a;
       --color-muted: #666;
@@ -39,17 +40,14 @@
 
     .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
 
-    /* ============ NAVBAR ============ */
+    /* NAVBAR */
     .nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      padding: 1.25rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      position: fixed; top: 0; left: 0; right: 0;
+      padding: 1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
       z-index: 100;
       color: #fff;
-      transition: background 0.3s ease;
+      transition: background 0.3s ease, backdrop-filter 0.3s ease;
     }
     .nav.scrolled {
       background: rgba(10,10,10,0.95);
@@ -57,316 +55,253 @@
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
     .nav-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      font-size: 14px;
-    }
-    .nav-logo::before {
-      content: '';
-      width: 8px;
-      height: 8px;
-      background: var(--color-accent);
-    }
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      font-size: 12px;
-      letter-spacing: 0.1em;
-      font-weight: 500;
-    }
-    .nav-links a {
-      color: rgba(255,255,255,0.75);
+      display: flex; align-items: center; gap: 10px;
       text-decoration: none;
-      transition: color 0.2s;
     }
+    .nav-logo img {
+      height: 40px;
+      width: auto;
+      /* Invierte los colores del logo para que sea blanco sobre hero oscuro */
+      filter: brightness(0) invert(1);
+    }
+    .nav-links { display: flex; gap: 2rem; font-size: 12px; letter-spacing: 0.1em; font-weight: 500; }
+    .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; transition: color 0.2s; }
     .nav-links a:hover { color: var(--color-accent); }
 
-    /* ============ HERO ============ */
+    /* HERO — ahora con fondo industrial tipo soldadura/maquinado */
     .hero {
       min-height: 100vh;
       position: relative;
-      background-image: url('https://images.unsplash.com/photo-1565608087341-404b25492fee?w=2000&q=80');
-      background-size: cover;
-      background-position: center;
+      background-image: url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=2000&q=80');
+      background-size: cover; background-position: center;
       color: #fff;
-      display: flex;
-      align-items: flex-end;
+      display: flex; align-items: flex-end;
       padding: 4rem 0;
     }
     .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(10,10,10,0.9) 100%);
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(10,15,35,0.55) 0%, rgba(10,15,35,0.92) 100%);
     }
     .hero-content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1.6fr 1fr;
-      gap: 3rem;
-      align-items: end;
+      position: relative; z-index: 2; width: 100%;
+      display: grid; grid-template-columns: 1.6fr 1fr;
+      gap: 3rem; align-items: end;
     }
     .hero-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.25em;
-      color: var(--color-accent);
+      font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: 0.25em; color: var(--color-accent);
       margin-bottom: 1rem;
     }
     .hero h1 {
       font-size: clamp(2rem, 5vw, 3.5rem);
-      line-height: 1.05;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      margin-bottom: 1.5rem;
+      line-height: 1.05; font-weight: 600;
+      letter-spacing: -0.02em; margin-bottom: 1rem;
     }
-    .hero h1 .accent {
-      font-family: var(--font-mono);
-      color: var(--color-accent);
-      font-weight: 500;
+    .hero .tagline {
+      font-family: var(--font-mono); font-size: 14px;
+      color: var(--color-accent); margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
     }
     .hero p {
-      font-size: 15px;
-      line-height: 1.7;
-      color: rgba(255,255,255,0.8);
-      max-width: 460px;
-      margin-bottom: 2rem;
+      font-size: 15px; line-height: 1.7;
+      color: rgba(255,255,255,0.85);
+      max-width: 480px; margin-bottom: 2rem;
     }
-    .hero-cta {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
     .btn {
-      display: inline-block;
-      padding: 14px 24px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-decoration: none;
+      display: inline-block; padding: 14px 24px;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+      text-decoration: none; cursor: pointer; border: none;
       transition: all 0.2s ease;
-      cursor: pointer;
-      border: none;
     }
-    .btn-primary {
-      background: var(--color-accent);
-      color: var(--color-dark);
-    }
-    .btn-primary:hover {
-      background: #fbb04a;
-      transform: translateY(-2px);
-    }
-    .btn-outline {
-      border: 1px solid rgba(255,255,255,0.3);
-      color: #fff;
-      background: transparent;
-    }
-    .btn-outline:hover {
-      background: rgba(255,255,255,0.1);
-      border-color: rgba(255,255,255,0.6);
-    }
+    .btn-primary { background: var(--color-accent); color: var(--color-dark); }
+    .btn-primary:hover { background: #fbb04a; transform: translateY(-2px); }
+    .btn-outline { border: 1px solid rgba(255,255,255,0.3); color: #fff; background: transparent; }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.6); }
     .hero-specs {
       border-left: 1px solid rgba(255,255,255,0.15);
       padding-left: 1.5rem;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: rgba(255,255,255,0.6);
-      letter-spacing: 0.05em;
+      font-family: var(--font-mono); font-size: 11px;
+      color: rgba(255,255,255,0.6); letter-spacing: 0.05em;
     }
-    .hero-specs div {
-      margin-bottom: 12px;
-    }
+    .hero-specs div { margin-bottom: 12px; }
 
-    /* ============ SECTION HEADER ============ */
+    /* CLIENTES BAR */
+    .clients-bar { background: #fff; padding: 2rem 0; border-bottom: 0.5px solid var(--color-border); }
+    .clients-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 2rem; flex-wrap: wrap;
+    }
+    .clients-label {
+      font-family: var(--font-mono); font-size: 10px;
+      letter-spacing: 0.25em; color: #999; white-space: nowrap;
+    }
+    .clients-logos {
+      display: flex; align-items: center; gap: 3rem;
+      flex-wrap: wrap; flex: 1; justify-content: center;
+    }
+    .clients-logos img {
+      max-height: 44px; width: auto;
+      filter: grayscale(100%); opacity: 0.65;
+      transition: filter 0.3s, opacity 0.3s;
+    }
+    .clients-logos img:hover { filter: grayscale(0%); opacity: 1; }
+
+    /* SECTION HEADER */
     .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 2.5rem;
-      flex-wrap: wrap;
-      gap: 1rem;
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem;
     }
     .section-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.25em;
-      color: var(--color-accent);
-      margin-bottom: 8px;
+      font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: 0.25em; color: var(--color-accent); margin-bottom: 8px;
     }
-    .section-title {
-      font-size: 2rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-    .section-counter {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: #999;
-      letter-spacing: 0.15em;
-    }
+    .section-title { font-size: 2rem; font-weight: 600; letter-spacing: -0.01em; }
+    .section-counter { font-family: var(--font-mono); font-size: 11px; color: #999; letter-spacing: 0.15em; }
 
-    /* ============ SERVICES ============ */
-    .services {
-      padding: 6rem 0;
-      background: var(--color-bg);
-    }
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-    }
+    /* SERVICES */
+    .services { padding: 6rem 0; background: var(--color-bg); }
+    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
     .service-card {
-      background: #fff;
-      border: 0.5px solid var(--color-border);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background: #fff; border: 0.5px solid var(--color-border);
+      padding: 2rem; display: flex; gap: 1.5rem; align-items: flex-start;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
     }
     .service-card:hover {
       transform: translateY(-4px);
       box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+      border-color: var(--color-accent);
     }
-    .service-img {
-      height: 220px;
-      background-size: cover;
-      background-position: center;
+    .service-icon {
+      flex-shrink: 0; width: 48px; height: 48px;
+      background: var(--color-brand); color: var(--color-accent);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 14px; font-weight: 700;
     }
-    .service-body {
-      padding: 1.5rem;
-    }
+    .service-body { flex: 1; }
     .service-number {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--color-accent);
-      letter-spacing: 0.15em;
-      margin-bottom: 10px;
+      font-family: var(--font-mono); font-size: 10px;
+      color: var(--color-accent); letter-spacing: 0.2em; margin-bottom: 8px;
     }
-    .service-body h3 {
-      font-size: 18px;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-    .service-body p {
-      font-size: 14px;
-      color: var(--color-muted);
-      line-height: 1.6;
-    }
+    .service-body h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; color: var(--color-brand); }
+    .service-body p { font-size: 14px; color: var(--color-muted); line-height: 1.6; }
 
-    /* ============ ABOUT ============ */
-    .about {
-      padding: 6rem 0;
-      background: #fff;
-      border-top: 0.5px solid var(--color-border);
+    /* PRODUCTS */
+    .products { padding: 6rem 0; background: #fff; border-top: 0.5px solid var(--color-border); }
+    .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .product-item {
+      position: relative; background: #f5f5f0;
+      aspect-ratio: 1 / 1; overflow: hidden;
     }
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
+    .product-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.4s ease;
+      display: block;
     }
+    .product-item:hover img { transform: scale(1.05); }
+    .product-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(10,10,10,0.85); color: #fff;
+      padding: 10px 14px;
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em;
+      transform: translateY(100%); transition: transform 0.3s ease;
+    }
+    .product-item:hover .product-label { transform: translateY(0); }
+    .products-note { text-align: center; margin-top: 2rem; font-size: 12px; color: #999; font-style: italic; }
+
+    /* PROCESS */
+    .process { padding: 6rem 0; background: var(--color-bg); border-top: 0.5px solid var(--color-border); }
+    .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .process-step {
+      background: #fff; border: 0.5px solid var(--color-border);
+      padding: 1.75rem; position: relative;
+    }
+    .process-step::before {
+      content: attr(data-step);
+      position: absolute; top: -14px; left: 20px;
+      background: var(--color-brand); color: var(--color-accent);
+      padding: 4px 10px;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+    }
+    .process-step h4 { font-size: 15px; font-weight: 600; margin: 8px 0 10px; color: var(--color-brand); }
+    .process-step p { font-size: 13px; color: var(--color-muted); line-height: 1.6; }
+
+    /* ABOUT */
+    .about { padding: 6rem 0; background: #fff; border-top: 0.5px solid var(--color-border); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
     .about-image {
       height: 420px;
-      background-image: url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1200&q=80');
-      background-size: cover;
-      background-position: center;
-      position: relative;
+      background-image: url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=1200&q=80');
+      background-size: cover; background-position: center; position: relative;
     }
     .about-image::after {
-      content: '◢ TALLER · MONTERREY';
-      position: absolute;
-      bottom: 16px;
-      left: 16px;
-      background: rgba(0,0,0,0.8);
-      color: #fff;
+      content: '◢ TALLER · MONTERREY, NL';
+      position: absolute; bottom: 16px; left: 16px;
+      background: rgba(10,15,35,0.9); color: #fff;
       padding: 8px 12px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.15em;
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em;
     }
     .about h2 {
-      font-size: 2.2rem;
-      font-weight: 600;
-      line-height: 1.2;
-      letter-spacing: -0.01em;
-      margin-bottom: 1.25rem;
+      font-size: 2.2rem; font-weight: 600; line-height: 1.2;
+      letter-spacing: -0.01em; margin-bottom: 1.25rem; color: var(--color-brand);
     }
-    .about p {
-      font-size: 15px;
-      color: var(--color-muted);
-      line-height: 1.8;
-      margin-bottom: 2rem;
-    }
+    .about p { font-size: 15px; color: var(--color-muted); line-height: 1.8; margin-bottom: 1rem; }
+    .about p strong { color: var(--color-text); font-weight: 600; }
     .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      padding-top: 1.5rem;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+      padding-top: 1.5rem; margin-top: 1rem;
       border-top: 0.5px solid var(--color-border);
     }
-    .stat-value {
-      font-family: var(--font-mono);
-      font-size: 1.75rem;
-      font-weight: 600;
-    }
-    .stat-value .unit {
-      font-size: 13px;
-      color: #999;
-    }
-    .stat-label {
-      font-size: 10px;
-      color: #999;
-      letter-spacing: 0.15em;
-      margin-top: 4px;
-      font-weight: 600;
-    }
+    .stat-value { font-family: var(--font-mono); font-size: 1.75rem; font-weight: 600; color: var(--color-brand); }
+    .stat-value .unit { font-size: 13px; color: #999; }
+    .stat-label { font-size: 10px; color: #999; letter-spacing: 0.15em; margin-top: 4px; font-weight: 600; }
 
-    /* ============ CTA ============ */
-    .cta {
-      padding: 5rem 0;
-      background: var(--color-dark);
-      color: #fff;
+    /* CTA */
+    .cta { padding: 5rem 0; background: var(--color-brand); color: #fff; }
+    .cta-grid { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+    .cta h2 { font-size: 2rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+    .cta-contact { display: flex; flex-direction: column; gap: 10px; }
+    .cta-contact a {
+      color: #fff; text-decoration: none;
+      font-family: var(--font-mono); font-size: 14px;
+      display: flex; align-items: center; gap: 10px;
+      transition: color 0.2s;
     }
-    .cta-grid {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 2rem;
-      flex-wrap: wrap;
-    }
-    .cta h2 {
-      font-size: 2rem;
-      font-weight: 600;
-      line-height: 1.2;
-      letter-spacing: -0.01em;
+    .cta-contact a:hover { color: var(--color-accent); }
+    .cta-contact .label {
+      font-size: 10px; letter-spacing: 0.2em;
+      color: var(--color-accent); font-weight: 600;
     }
     .cta-footer {
-      margin-top: 3rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid rgba(255,255,255,0.1);
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: rgba(255,255,255,0.4);
-      letter-spacing: 0.15em;
-      flex-wrap: wrap;
-      gap: 1rem;
+      margin-top: 3rem; padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      display: flex; justify-content: space-between;
+      font-family: var(--font-mono); font-size: 10px;
+      color: rgba(255,255,255,0.5); letter-spacing: 0.15em;
+      flex-wrap: wrap; gap: 1rem;
     }
 
-    /* ============ RESPONSIVE ============ */
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 768px) {
       .nav { padding: 1rem; }
       .nav-links { display: none; }
       .container { padding: 0 1rem; }
       .hero-content { grid-template-columns: 1fr; gap: 2rem; }
-      .hero-specs { border-left: none; border-top: 1px solid rgba(255,255,255,0.15); padding-left: 0; padding-top: 1.5rem; }
-      .services-grid { grid-template-columns: 1fr; }
+      .hero-specs {
+        border-left: none; border-top: 1px solid rgba(255,255,255,0.15);
+        padding-left: 0; padding-top: 1.5rem;
+      }
+      .clients-inner { flex-direction: column; gap: 1.5rem; }
+      .clients-logos { gap: 1.5rem; }
+      .clients-logos img { max-height: 32px; }
       .about-grid { grid-template-columns: 1fr; gap: 2rem; }
       .about-image { height: 280px; }
-      .stats { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      .stats { gap: 1rem; }
       .stat-value { font-size: 1.25rem; }
       .cta-grid { flex-direction: column; align-items: flex-start; }
       .cta h2 { font-size: 1.5rem; }
@@ -376,12 +311,15 @@
 </head>
 <body>
 
-  <!-- NAVBAR -->
+  <!-- NAVBAR: solo logo, sin texto duplicado -->
   <nav class="nav" id="nav">
-    <div class="nav-logo">AINSOL</div>
+    <a href="#" class="nav-logo">
+      <img src="assets/logo-ainsol.png" alt="Ainsol Soluciones Industriales" />
+    </a>
     <div class="nav-links">
       <a href="#servicios">SERVICIOS</a>
-      <a href="#taller">TALLER</a>
+      <a href="#productos">PRODUCTOS</a>
+      <a href="#proceso">PROCESO</a>
       <a href="#contacto">CONTACTO</a>
     </div>
   </nav>
@@ -391,9 +329,10 @@
     <div class="container">
       <div class="hero-content">
         <div>
-          <div class="hero-eyebrow">◢ MAQUINADOS DE PRECISIÓN · MONTERREY</div>
-          <h1>Piezas metálicas<br>con tolerancias<br>de <span class="accent">±0.01mm</span></h1>
-          <p>Torno y fresa CNC para la industria automotriz, aeroespacial y médica. Prototipos y producción en acero, aluminio y materiales especiales.</p>
+          <div class="hero-eyebrow">◢ SOLUCIONES INDUSTRIALES · MONTERREY, NL</div>
+          <h1>Diseñamos soluciones<br>industriales a la medida<br>de tu operación.</h1>
+          <div class="tagline">¡Innovando para mejorar!</div>
+          <p>Empresa mexicana especializada en maquinados, jigs, poka-yoke, refacciones mecánicas, soldadura y estructuras metálicas en acero inoxidable.</p>
           <div class="hero-cta">
             <a href="mailto:ventas@ainsol.com.mx" class="btn btn-primary">SOLICITAR COTIZACIÓN →</a>
             <a href="#servicios" class="btn btn-outline">VER SERVICIOS</a>
@@ -401,9 +340,24 @@
         </div>
         <div class="hero-specs">
           <div>◢ STATUS: OPERATIVO</div>
-          <div>◢ LEAD TIME: 5-7 DÍAS</div>
-          <div>◢ ISO 9001</div>
-          <div>◢ PRODUCCIÓN 24/7</div>
+          <div>◢ BASE: MONTERREY, NL</div>
+          <div>◢ SECTOR: INDUSTRIAL</div>
+          <div>◢ ESPECIALIDAD: A MEDIDA</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTES -->
+  <section class="clients-bar">
+    <div class="container">
+      <div class="clients-inner">
+        <div class="clients-label">NUESTROS CLIENTES</div>
+        <div class="clients-logos">
+          <img src="assets/cliente-plastirey.png" alt="Plastirey Containers" />
+          <img src="assets/cliente-sae-towers.jpg" alt="SAE Towers" />
+          <img src="assets/cliente-greiner.png" alt="Greiner Assistec" />
+          <img src="assets/cliente-leal.png" alt="LEAL MP" />
         </div>
       </div>
     </div>
@@ -414,61 +368,133 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="section-eyebrow">— SERVICIOS</div>
-          <h2 class="section-title">Lo que fabricamos</h2>
+          <div class="section-eyebrow">— NUESTROS SERVICIOS</div>
+          <h2 class="section-title">Lo que fabricamos y hacemos</h2>
         </div>
-        <div class="section-counter">03 / CAPACIDADES</div>
+        <div class="section-counter">04 / ÁREAS</div>
       </div>
       <div class="services-grid">
         <div class="service-card">
-          <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80');"></div>
+          <div class="service-icon">01</div>
           <div class="service-body">
-            <div class="service-number">01 / TORNO</div>
-            <h3>Torno CNC</h3>
-            <p>Piezas cilíndricas, roscas internas y externas, diámetros hasta 300mm en acero, aluminio y bronce.</p>
+            <div class="service-number">MAQUINADOS · HERRAMENTAL</div>
+            <h3>Maquinados, Jigs y Poka-yoke</h3>
+            <p>Fabricación de piezas maquinadas de precisión, plantillas de ensamble (jigs) y dispositivos a prueba de errores para líneas de producción.</p>
           </div>
         </div>
         <div class="service-card">
-          <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=900&q=80');"></div>
+          <div class="service-icon">02</div>
           <div class="service-body">
-            <div class="service-number">02 / FRESA</div>
-            <h3>Fresa CNC</h3>
-            <p>Geometrías complejas 3D, cavidades, ranuras y superficies curvas con fresadoras de 3 y 5 ejes.</p>
+            <div class="service-number">ESTRUCTURAS METÁLICAS</div>
+            <h3>Soldadura y Estructuras</h3>
+            <p>Estructuras metálicas en acero al carbón y acero inoxidable. Soldadura especializada para aplicaciones industriales.</p>
           </div>
         </div>
         <div class="service-card">
-          <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1567789884554-0b844b597180?w=900&q=80');"></div>
+          <div class="service-icon">03</div>
           <div class="service-body">
-            <div class="service-number">03 / PROTOTIPO</div>
-            <h3>Prototipado</h3>
-            <p>De plano CAD a pieza terminada en días, no semanas. Ideal para validación y producción corta.</p>
+            <div class="service-number">REFACCIONES</div>
+            <h3>Refacciones Mecánicas</h3>
+            <p>Fabricación y reposición de refacciones mecánicas personalizadas a los requerimientos de cada equipo y proceso.</p>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">04</div>
+          <div class="service-body">
+            <div class="service-number">SOFTWARE EMPRESARIAL</div>
+            <h3>Software de Gestión</h3>
+            <p>Control de nómina con Tiempo Extra (T.E.) y sistemas de inventarios para mejorar la operación y trazabilidad interna.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- PRODUCTS -->
+  <section class="products" id="productos">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">— PROYECTOS REALIZADOS</div>
+          <h2 class="section-title">Diseños y modelos propios</h2>
+        </div>
+        <div class="section-counter">04 / MUESTRAS</div>
+      </div>
+      <div class="products-grid">
+        <div class="product-item">
+          <img src="assets/producto-1-trommel.jpg" alt="Trómel rotatorio con tolva" />
+          <div class="product-label">◢ TRÓMEL ROTATORIO</div>
+        </div>
+        <div class="product-item">
+          <img src="assets/producto-2-rack.jpg" alt="Rack metálico con malla" />
+          <div class="product-label">◢ RACK DE ALMACÉN</div>
+        </div>
+        <div class="product-item">
+          <img src="assets/producto-3-estacion.jpg" alt="Estación de trabajo" />
+          <div class="product-label">◢ ESTACIÓN DE TRABAJO</div>
+        </div>
+        <div class="product-item">
+          <img src="assets/producto-4-base.jpg" alt="Base estructural" />
+          <div class="product-label">◢ BASE ESTRUCTURAL</div>
+        </div>
+      </div>
+      <p class="products-note">* Los modelos presentados son diseños elaborados por la empresa.</p>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="proceso">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">— MODELO DE TRABAJO</div>
+          <h2 class="section-title">Cómo llevamos tu idea a producto</h2>
+        </div>
+        <div class="section-counter">04 / ETAPAS</div>
+      </div>
+      <div class="process-grid">
+        <div class="process-step" data-step="01">
+          <h4>Interacción con empresa</h4>
+          <p>Contacto inicial vía página web, teléfono o visita a tus instalaciones.</p>
+        </div>
+        <div class="process-step" data-step="02">
+          <h4>Consulta de necesidad</h4>
+          <p>Reunión para entender el problema y plantear qué necesitas resolver.</p>
+        </div>
+        <div class="process-step" data-step="03">
+          <h4>Presentación de idea</h4>
+          <p>Creamos la propuesta de solución y entregamos cotización.</p>
+        </div>
+        <div class="process-step" data-step="04">
+          <h4>Materialización</h4>
+          <p>Ajustes finales, fabricación, entrega e instalación en planta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ABOUT -->
-  <section class="about" id="taller">
+  <section class="about">
     <div class="container">
       <div class="about-grid">
         <div class="about-image"></div>
         <div>
-          <div class="section-eyebrow">— NUESTRO TALLER</div>
-          <h2>Tecnología alemana,<br>manos mexicanas.</h2>
-          <p>Contamos con maquinaria CNC de 5 ejes, centros de torneado y software CAM de última generación para garantizar la máxima precisión en cada pieza. Nuestro equipo de ingenieros y técnicos especializados lleva más de 15 años en la industria.</p>
+          <div class="section-eyebrow">— QUIÉNES SOMOS</div>
+          <h2>Una empresa mexicana<br>comprometida con resolver.</h2>
+          <p>En <strong>Ainsol</strong> diseñamos las soluciones correctas y eficientes para los problemas de nuestros clientes. Tenemos experiencia en <strong>estructuras metálicas, refacciones, maquinados</strong> y mejora de procesos operativos.</p>
+          <p>Nuestro objetivo es ser líderes en soluciones industriales en la rama mecánica, entregando productos y servicio con la más alta calidad.</p>
           <div class="stats">
             <div>
-              <div class="stat-value">±0.01<span class="unit">mm</span></div>
-              <div class="stat-label">TOLERANCIA</div>
+              <div class="stat-value">04<span class="unit"> ÁREAS</span></div>
+              <div class="stat-label">DE SERVICIO</div>
             </div>
             <div>
-              <div class="stat-value">500<span class="unit">+</span></div>
-              <div class="stat-label">PIEZAS/MES</div>
+              <div class="stat-value">100<span class="unit">%</span></div>
+              <div class="stat-label">A MEDIDA</div>
             </div>
             <div>
-              <div class="stat-value">15<span class="unit">+</span></div>
-              <div class="stat-label">MATERIALES</div>
+              <div class="stat-value">MX<span class="unit"> ·</span></div>
+              <div class="stat-label">HECHO EN MÉXICO</div>
             </div>
           </div>
         </div>
@@ -481,21 +507,25 @@
     <div class="container">
       <div class="cta-grid">
         <div>
-          <div class="section-eyebrow">◢ ¿TIENES UN PROYECTO?</div>
-          <h2>Envíanos tu plano.<br>Cotizamos en 24 horas.</h2>
+          <div class="section-eyebrow" style="color: var(--color-accent);">◢ ¿TIENES UN PROYECTO?</div>
+          <h2>Cuéntanos tu necesidad.<br>Diseñamos la solución.</h2>
         </div>
-        <a href="mailto:ventas@ainsol.com.mx" class="btn btn-primary">VENTAS@AINSOL.COM.MX →</a>
+        <div class="cta-contact">
+          <div class="label">CORREO</div>
+          <a href="mailto:ventas@ainsol.com.mx">✉ ventas@ainsol.com.mx</a>
+          <div class="label" style="margin-top: 8px;">TELÉFONO</div>
+          <a href="tel:+528121073377">☎ 81 2107 3377</a>
+        </div>
       </div>
       <div class="cta-footer">
-        <span>◢ AINSOL · 2026</span>
-        <span>MONTERREY · MÉXICO</span>
-        <span>ISO 9001 · ITAR COMPLIANT</span>
+        <span>◢ AINSOL · SOLUCIONES INDUSTRIALES · 2026</span>
+        <span>MONTERREY · NUEVO LEÓN · MÉXICO</span>
+        <span>¡INNOVANDO PARA MEJORAR!</span>
       </div>
     </div>
   </section>
 
   <script>
-    // Navbar cambia color al hacer scroll
     const nav = document.getElementById('nav');
     window.addEventListener('scroll', () => {
       if (window.scrollY > 50) nav.classList.add('scrolled');
